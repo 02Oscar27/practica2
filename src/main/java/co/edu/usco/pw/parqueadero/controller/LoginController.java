@@ -11,9 +11,9 @@ public class LoginController {
         return "login";
     }
 
-    @GetMapping("/sin-permiso")
+    @GetMapping("/sinPermiso")
     public String sinPermiso() {
-        return "sin-permiso";
+        return "sinPermiso";
     }
 
     @GetMapping("/admin/inicio")
