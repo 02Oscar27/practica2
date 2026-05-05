@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualizar ubicación</title>
+</head>
+<body>
+
+<h1>Actualizar ubicación del vehículo</h1>
+
+<p>
+    <strong>Placa:</strong>
+    <span th:text="${registro.placa}"></span>
+</p>
+
+<p>
+    <strong>Ubicación actual:</strong>
+    <span th:text="${registro.ubicacion}"></span>
+</p>
+
+<form th:action="@{/parqueadero/ubicacion/{id}(id=${registro.id})}" method="post">
+
+    <label>Nueva ubicación:</label>
+    <input type="text" name="ubicacion" required>
+    <br><br>
+
+    <button type="submit">Guardar ubicación</button>
+
+</form>
+
+<br>
+
+<a href="/parqueadero/listar">Volver al listado</a>
+
+</body>
+</html>

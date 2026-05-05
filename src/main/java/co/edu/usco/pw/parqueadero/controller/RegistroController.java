@@ -64,7 +64,7 @@ public class RegistroController {
     public String formularioUbicacion(@PathVariable Long id, Model model) {
         RegistroParqueadero registro = registroService.buscarPorId(id).orElseThrow();
         model.addAttribute("registro", registro);
-        return "actualizar-ubicacion";
+        return "actualizarUbicacion";
     }
 
     @PostMapping("/ubicacion/{id}")
