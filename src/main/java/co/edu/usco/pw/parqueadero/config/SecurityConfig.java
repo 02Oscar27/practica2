@@ -16,12 +16,29 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(auth -> auth
 
-                .requestMatchers("/login", "/sin-permiso").permitAll()
+                .requestMatchers("/login", "/sinPermiso").permitAll()
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                
+                .requestMatchers("/inicio").authenticated()
 
                 .requestMatchers("/admin/**").hasAuthority("ADMINISTRADOR")
                 .requestMatchers("/acomodador/**").hasAnyAuthority("ACOMODADOR", "ADMINISTRADOR")
                 .requestMatchers("/cliente/**").hasAnyAuthority("CLIENTE", "ACOMODADOR", "ADMINISTRADOR")
+                
+                .requestMatchers("/parqueadero/listar")
+                .hasAnyAuthority("ADMINISTRADOR", "ACOMODADOR", "CLIENTE")
+
+                .requestMatchers("/parqueadero/nuevo", "/parqueadero/guardar")
+                .hasAuthority("ADMINISTRADOR")
+
+                .requestMatchers("/parqueadero/editar/**", "/parqueadero/actualizar/**")
+                .hasAuthority("ADMINISTRADOR")
+
+                .requestMatchers("/parqueadero/eliminar/**")
+                .hasAuthority("ADMINISTRADOR")
+
+                .requestMatchers("/parqueadero/ubicacion/**")
+                .hasAnyAuthority("ADMINISTRADOR", "ACOMODADOR")
 
                 .requestMatchers(HttpMethod.GET, "/api/registros/**")
                 .hasAnyAuthority("CLIENTE", "ACOMODADOR", "ADMINISTRADOR")
@@ -37,7 +54,7 @@ public class SecurityConfig {
 
                 .requestMatchers(HttpMethod.DELETE, "/api/registros/**")
                 .hasAuthority("ADMINISTRADOR")
-
+                
                 .anyRequest().authenticated()
         );
 
@@ -69,7 +86,7 @@ public class SecurityConfig {
         );
 
         http.exceptionHandling(exception -> exception
-                .accessDeniedPage("/sin-permiso")
+                .accessDeniedPage("/sinPermiso")
         );
 
         return http.build();

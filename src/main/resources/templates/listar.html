@@ -8,10 +8,10 @@
 
 <h1>Registros del Parqueadero</h1>
 
-<a href="/admin/inicio">Volver al inicio</a>
+<a href="/inicio">Volver al inicio</a>
 <br><br>
 
-<a href="/parqueadero/nuevo">Registrar entrada de vehículo</a>
+<a th:if="${esAdmin}" href="/parqueadero/nuevo">Registrar entrada de vehículo</a>
 <br><br>
 
 <table border="1" cellpadding="8">
@@ -37,12 +37,19 @@
             <td th:text="${registro.tipoVehiculo.nombre}"></td>
 
             <td>
-                <a th:href="@{/parqueadero/editar/{id}(id=${registro.id})}">Editar</a>
-                |
-                <a th:href="@{/parqueadero/eliminar/{id}(id=${registro.id})}">Eliminar</a>
-                |
-                <a th:href="@{/parqueadero/ubicacion/{id}(id=${registro.id})}">Cambiar ubicación</a>
-            </td>
+    <a th:if="${esAdmin}"
+       th:href="@{/parqueadero/editar/{id}(id=${registro.id})}">Editar</a>
+
+    <span th:if="${esAdmin}"> | </span>
+
+    <a th:if="${esAdmin}"
+       th:href="@{/parqueadero/eliminar/{id}(id=${registro.id})}">Eliminar</a>
+
+    <span th:if="${esAdmin or esAcomodador}"> | </span>
+
+    <a th:if="${esAdmin or esAcomodador}"
+       th:href="@{/parqueadero/ubicacion/{id}(id=${registro.id})}">Cambiar ubicación</a>
+</td>
         </tr>
     </tbody>
 </table>

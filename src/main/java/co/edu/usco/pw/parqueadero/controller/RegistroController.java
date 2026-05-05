@@ -1,5 +1,6 @@
 package co.edu.usco.pw.parqueadero.controller;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,8 +23,18 @@ public class RegistroController {
     }
 
     @GetMapping("/listar")
-    public String listar(Model model) {
+    public String listar(Model model, Authentication authentication) {
+
+        boolean esAdmin = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ADMINISTRADOR"));
+
+        boolean esAcomodador = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ACOMODADOR"));
+
         model.addAttribute("registros", registroService.listar());
+        model.addAttribute("esAdmin", esAdmin);
+        model.addAttribute("esAcomodador", esAcomodador);
+
         return "listar";
     }
 
