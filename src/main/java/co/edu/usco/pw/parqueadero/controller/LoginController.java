@@ -18,16 +18,16 @@ public class LoginController {
 
     @GetMapping("/admin/inicio")
     public String adminInicio() {
-        return "admin-inicio";
+        return "adminInicio";
     }
 
     @GetMapping("/acomodador/inicio")
     public String acomodadorInicio() {
-        return "acomodador-inicio";
+        return "acomodadorInicio";
     }
 
     @GetMapping("/cliente/inicio")
     public String clienteInicio() {
-        return "cliente-inicio";
+        return "clienteInicio";
     }
 }
