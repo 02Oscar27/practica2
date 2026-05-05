@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Parqueadero</title>
+</head>
+<body>
+
+<h1>Registros del Parqueadero</h1>
+
+<a href="/admin/inicio">Volver al inicio</a>
+<br><br>
+
+<a href="/parqueadero/nuevo">Registrar entrada de vehículo</a>
+<br><br>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Placa</th>
+            <th>Hora entrada</th>
+            <th>Hora salida</th>
+            <th>Ubicación</th>
+            <th>Tipo vehículo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="registro : ${registros}">
+            <td th:text="${registro.id}"></td>
+            <td th:text="${registro.placa}"></td>
+            <td th:text="${registro.horaEntrada}"></td>
+            <td th:text="${registro.horaSalida}"></td>
+            <td th:text="${registro.ubicacion}"></td>
+            <td th:text="${registro.tipoVehiculo.nombre}"></td>
+
+            <td>
+                <a th:href="@{/parqueadero/editar/{id}(id=${registro.id})}">Editar</a>
+                |
+                <a th:href="@{/parqueadero/eliminar/{id}(id=${registro.id})}">Eliminar</a>
+                |
+                <a th:href="@{/parqueadero/ubicacion/{id}(id=${registro.id})}">Cambiar ubicación</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(registros)}">
+    No hay registros en el parqueadero.
+</p>
+
+<br>
+
+<form action="/logout" method="post">
+    <button type="submit">Cerrar sesión</button>
+</form>
+
+</body>
+</html>
