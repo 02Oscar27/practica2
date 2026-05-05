@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Parqueadero</title>
+</head>
+<body>
+
+<h2>Registro de vehículo</h2>
+
+<form th:action="${registro.id == null} ? @{/parqueadero/guardar} : @{/parqueadero/actualizar/{id}(id=${registro.id})}"
+      th:object="${registro}" method="post">
+
+    <label>Placa:</label>
+    <input type="text" th:field="*{placa}" maxlength="6" required>
+    <br><br>
+
+    <label>Hora entrada:</label>
+    <input type="number" th:field="*{horaEntrada}" required>
+    <br><br>
+
+    <label>Hora salida:</label>
+    <input type="number" th:field="*{horaSalida}">
+    <br><br>
+
+    <label>Ubicación:</label>
+    <input type="text" th:field="*{ubicacion}" required>
+    <br><br>
+
+    <label>Tipo de vehículo:</label>
+    <select th:field="*{tipoVehiculo.id}" required>
+        <option value="">Seleccione...</option>
+        <option th:each="tipo : ${tipos}"
+                th:value="${tipo.id}"
+                th:text="${tipo.nombre}">
+        </option>
+    </select>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+</body>
+</html>
